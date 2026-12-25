@@ -1,0 +1,298 @@
+{
+  "metrics": [
+    {
+      "Model": "Logistic Regression",
+      "Train Accuracy": 0.9962,
+      "Val Accuracy": 0.9959,
+      "Test Accuracy": 0.9959,
+      "Overfitting Gap (Train-Test)": 0.0003,
+      "Precision (Macro)": 0.9964,
+      "Recall (Macro)": 0.9953,
+      "F1 (Macro)": 0.9958,
+      "F1 (Phishing)": 0.9952,
+      "F1 (Legitimate)": 0.9964,
+      "ROC-AUC": 0.9983,
+      "Legit False Alarm Rate": 0.0004,
+      "Missed Phish Rate": 0.009,
+      "Confusion Matrix": [
+        [
+          15005,
+          137
+        ],
+        [
+          8,
+          20220
+        ]
+      ]
+    },
+    {
+      "Model": "Regularized Decision Tree",
+      "Train Accuracy": 0.9956,
+      "Val Accuracy": 0.9955,
+      "Test Accuracy": 0.995,
+      "Overfitting Gap (Train-Test)": 0.0007,
+      "Precision (Macro)": 0.9954,
+      "Recall (Macro)": 0.9944,
+      "F1 (Macro)": 0.9949,
+      "F1 (Phishing)": 0.9941,
+      "F1 (Legitimate)": 0.9956,
+      "ROC-AUC": 0.9976,
+      "Legit False Alarm Rate": 0.0015,
+      "Missed Phish Rate": 0.0097,
+      "Confusion Matrix": [
+        [
+          14995,
+          147
+        ],
+        [
+          31,
+          20197
+        ]
+      ]
+    },
+    {
+      "Model": "Random Forest",
+      "Train Accuracy": 0.996,
+      "Val Accuracy": 0.9955,
+      "Test Accuracy": 0.9954,
+      "Overfitting Gap (Train-Test)": 0.0006,
+      "Precision (Macro)": 0.9957,
+      "Recall (Macro)": 0.9949,
+      "F1 (Macro)": 0.9953,
+      "F1 (Phishing)": 0.9946,
+      "F1 (Legitimate)": 0.996,
+      "ROC-AUC": 0.9983,
+      "Legit False Alarm Rate": 0.0016,
+      "Missed Phish Rate": 0.0086,
+      "Confusion Matrix": [
+        [
+          15012,
+          130
+        ],
+        [
+          32,
+          20196
+        ]
+      ]
+    },
+    {
+      "Model": "Baseline XGBoost (Untuned)",
+      "Train Accuracy": 0.9972,
+      "Val Accuracy": 0.9969,
+      "Test Accuracy": 0.9967,
+      "Overfitting Gap (Train-Test)": 0.0005,
+      "Precision (Macro)": 0.997,
+      "Recall (Macro)": 0.9962,
+      "F1 (Macro)": 0.9966,
+      "F1 (Phishing)": 0.9961,
+      "F1 (Legitimate)": 0.9971,
+      "ROC-AUC": 0.9984,
+      "Legit False Alarm Rate": 0.0004,
+      "Missed Phish Rate": 0.0071,
+      "Confusion Matrix": [
+        [
+          15034,
+          108
+        ],
+        [
+          9,
+          20219
+        ]
+      ]
+    },
+    {
+      "Model": "Tuned XGBoost (Regularized)",
+      "Train Accuracy": 0.9967,
+      "Val Accuracy": 0.9964,
+      "Test Accuracy": 0.9962,
+      "Overfitting Gap (Train-Test)": 0.0005,
+      "Precision (Macro)": 0.9966,
+      "Recall (Macro)": 0.9957,
+      "F1 (Macro)": 0.9962,
+      "F1 (Phishing)": 0.9956,
+      "F1 (Legitimate)": 0.9967,
+      "ROC-AUC": 0.9985,
+      "Legit False Alarm Rate": 0.0007,
+      "Missed Phish Rate": 0.0079,
+      "Confusion Matrix": [
+        [
+          15023,
+          119
+        ],
+        [
+          14,
+          20214
+        ]
+      ],
+      "Best Parameters": {
+        "subsample": 0.85,
+        "reg_lambda": 5.0,
+        "reg_alpha": 0.0,
+        "n_estimators": 150,
+        "min_child_weight": 8,
+        "max_depth": 5,
+        "learning_rate": 0.1,
+        "gamma": 0.3,
+        "colsample_bytree": 0.85
+      }
+    }
+  ],
+  "tuning_comparison": {
+    "algorithm": "XGBoost",
+    "search_method": "RandomizedSearchCV with StratifiedKFold (cv=3)",
+    "metric_optimized": "F1-Macro",
+    "tuning_time_seconds": 58.27,
+    "best_parameters": {
+      "subsample": 0.85,
+      "reg_lambda": 5.0,
+      "reg_alpha": 0.0,
+      "n_estimators": 150,
+      "min_child_weight": 8,
+      "max_depth": 5,
+      "learning_rate": 0.1,
+      "gamma": 0.3,
+      "colsample_bytree": 0.85
+    },
+    "baseline": {
+      "Model": "Baseline XGBoost (Untuned)",
+      "Train Accuracy": 0.9972,
+      "Val Accuracy": 0.9969,
+      "Test Accuracy": 0.9967,
+      "Overfitting Gap (Train-Test)": 0.0005,
+      "Precision (Macro)": 0.997,
+      "Recall (Macro)": 0.9962,
+      "F1 (Macro)": 0.9966,
+      "F1 (Phishing)": 0.9961,
+      "F1 (Legitimate)": 0.9971,
+      "ROC-AUC": 0.9984,
+      "Legit False Alarm Rate": 0.0004,
+      "Missed Phish Rate": 0.0071,
+      "Confusion Matrix": [
+        [
+          15034,
+          108
+        ],
+        [
+          9,
+          20219
+        ]
+      ]
+    },
+    "tuned": {
+      "Model": "Tuned XGBoost (Regularized)",
+      "Train Accuracy": 0.9967,
+      "Val Accuracy": 0.9964,
+      "Test Accuracy": 0.9962,
+      "Overfitting Gap (Train-Test)": 0.0005,
+      "Precision (Macro)": 0.9966,
+      "Recall (Macro)": 0.9957,
+      "F1 (Macro)": 0.9962,
+      "F1 (Phishing)": 0.9956,
+      "F1 (Legitimate)": 0.9967,
+      "ROC-AUC": 0.9985,
+      "Legit False Alarm Rate": 0.0007,
+      "Missed Phish Rate": 0.0079,
+      "Confusion Matrix": [
+        [
+          15023,
+          119
+        ],
+        [
+          14,
+          20214
+        ]
+      ],
+      "Best Parameters": {
+        "subsample": 0.85,
+        "reg_lambda": 5.0,
+        "reg_alpha": 0.0,
+        "n_estimators": 150,
+        "min_child_weight": 8,
+        "max_depth": 5,
+        "learning_rate": 0.1,
+        "gamma": 0.3,
+        "colsample_bytree": 0.85
+      }
+    },
+    "comparison_table": [
+      {
+        "Metric": "Algorithm",
+        "Original Model (Baseline)": "XGBoost (max_depth=6, unregularized)",
+        "Tuned Model (Hyperparameter Optimized)": "XGBoost (max_depth=5, min_child=8)"
+      },
+      {
+        "Metric": "Training Accuracy",
+        "Original Model (Baseline)": "99.72%",
+        "Tuned Model (Hyperparameter Optimized)": "99.67%"
+      },
+      {
+        "Metric": "Testing Accuracy",
+        "Original Model (Baseline)": "99.67%",
+        "Tuned Model (Hyperparameter Optimized)": "99.62%"
+      },
+      {
+        "Metric": "Generalization Gap (Overfitting)",
+        "Original Model (Baseline)": "0.0005",
+        "Tuned Model (Hyperparameter Optimized)": "0.0005"
+      },
+      {
+        "Metric": "Test F1-Score (Macro)",
+        "Original Model (Baseline)": "0.9966",
+        "Tuned Model (Hyperparameter Optimized)": "0.9962"
+      },
+      {
+        "Metric": "Precision (Macro)",
+        "Original Model (Baseline)": "0.9970",
+        "Tuned Model (Hyperparameter Optimized)": "0.9966"
+      },
+      {
+        "Metric": "Recall (Macro)",
+        "Original Model (Baseline)": "0.9962",
+        "Tuned Model (Hyperparameter Optimized)": "0.9957"
+      },
+      {
+        "Metric": "Legitimate False Alarm Rate",
+        "Original Model (Baseline)": "0.04%",
+        "Tuned Model (Hyperparameter Optimized)": "0.07%"
+      },
+      {
+        "Metric": "ROC-AUC Score",
+        "Original Model (Baseline)": "0.9984",
+        "Tuned Model (Hyperparameter Optimized)": "0.9985"
+      }
+    ]
+  },
+  "test_cases": {
+    "https://www.amazon.in": {
+      "expected": "Legitimate",
+      "Baseline XGBoost (Untuned)": "Legitimate (99.6%)",
+      "Tuned XGBoost": "Legitimate (99.6%)"
+    },
+    "https://www.google.com": {
+      "expected": "Legitimate",
+      "Baseline XGBoost (Untuned)": "Legitimate (99.0%)",
+      "Tuned XGBoost": "Legitimate (99.7%)"
+    },
+    "https://www.github.com": {
+      "expected": "Legitimate",
+      "Baseline XGBoost (Untuned)": "Legitimate (99.0%)",
+      "Tuned XGBoost": "Legitimate (99.7%)"
+    },
+    "https://www.uni-mainz.de": {
+      "expected": "Legitimate",
+      "Baseline XGBoost (Untuned)": "Legitimate (97.6%)",
+      "Tuned XGBoost": "Legitimate (99.3%)"
+    },
+    "http://att-103731-107123.weeblysite.com/": {
+      "expected": "Phishing",
+      "Baseline XGBoost (Untuned)": "Phishing (100.0%)",
+      "Tuned XGBoost": "Phishing (100.0%)"
+    },
+    "http://forcedie17.temp.swtest.ru/login/": {
+      "expected": "Phishing",
+      "Baseline XGBoost (Untuned)": "Phishing (100.0%)",
+      "Tuned XGBoost": "Phishing (100.0%)"
+    }
+  },
+  "selected_model": "Tuned XGBoost"
+}
